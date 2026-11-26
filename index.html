@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ec">
+<title>Tomorrow™ — Procrastination Tax Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Tomorrow home"><span class="brand-mark">T</span><span>Tomorrow<span class="tm">™</span></span></a>
+    <div class="top-note"><span class="live-dot"></span> YOUR FRIENDLY ACCOUNTABILITY TOOL</div>
+    <button class="icon-btn" id="resetBtn" title="Clear all saved tasks" aria-label="Clear all saved tasks">↺</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-icon">⏰</span> THE PROCRASTINATION TAX CALCULATOR</div>
+      <h1>Tomorrow is<br><span>getting expensive.</span></h1>
+      <p class="hero-copy">Every time you push it off, you pay in time, stress, and one more “I'll do it later.” Let's see what the bill looks like.</p>
+      <div class="hero-sticker" aria-hidden="true"><span>NOT<br>ANOTHER<br>TOMORROW</span><b>↘</b></div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel form-panel">
+        <div class="panel-heading">
+          <div><div class="section-kicker">01 / BE HONEST</div><h2>What's on your<br>“later” list?</h2></div>
+          <span class="heading-emoji">🫣</span>
+        </div>
+        <form id="taskForm">
+          <label for="taskName">Task name</label>
+          <input id="taskName" name="taskName" maxlength="120" placeholder="e.g. Finish my project report" required>
+          <div class="form-grid">
+            <div>
+              <label for="postponements">Times postponed</label>
+              <div class="number-wrap"><input id="postponements" name="postponements" type="number" min="0" max="10000" value="3" required><span>times</span></div>
+            </div>
+            <div>
+              <label for="workHours">Work still needed</label>
+              <div class="number-wrap"><input id="workHours" name="workHours" type="number" min="0.1" max="10000" step="0.1" value="2" required><span>hours</span></div>
+            </div>
+          </div>
+          <div class="hint"><span>ⓘ</span> We estimate each postponement costs 15 minutes of context-switching and re-planning.</div>
+          <button class="primary-btn" type="submit">Calculate my procrastination tax <span>↗</span></button>
+        </form>
+      </div>
+
+      <div class="results-column">
+        <section class="panel result-panel" id="resultPanel" aria-live="polite">
+          <div class="result-top"><div class="section-kicker">02 / THE DAMAGE</div><span class="tax-badge">YOUR TAX RECEIPT</span></div>
+          <div class="empty-result" id="emptyResult">
+            <div class="empty-icon">🧾</div>
+            <h3>Your receipt is<br>waiting to happen.</h3>
+            <p>Enter a task to reveal the cost of putting it off.</p>
+          </div>
+          <div id="resultContent" hidden>
+            <p class="result-task" id="resultTask"></p>
+            <div class="metric-grid">
+              <div class="metric metric-main"><span class="metric-label">TIME LOST</span><strong id="lostTime">—</strong><small>in re-planning</small></div>
+              <div class="metric"><span class="metric-label">WORK LEFT</span><strong id="remainingTime">—</strong><small>to get it done</small></div>
+            </div>
+            <div class="quote-box"><span class="quote-mark">“</span><p id="funnyMessage">—</p></div>
+            <div class="progress-head"><span>YOUR STARTING LINE</span><span id="progressLabel">0% done</span></div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+            <p class="progress-note">The best time to start was earlier. The next best time is now.</p>
+          </div>
+        </section>
+
+        <section class="panel steps-panel">
+          <div class="steps-heading"><div><div class="section-kicker">03 / MAKE IT SMALL</div><h2>One tiny step.</h2></div><span class="steps-count" id="stepsCount">0 steps</span></div>
+          <div id="stepsEmpty" class="steps-empty">Your task breakdown will appear here after you calculate.</div>
+          <ol id="stepsList" class="steps-list"></ol>
+        </section>
+      </div>
+    </section>
+
+    <section class="saved-section">
+      <div class="saved-heading"><div><div class="section-kicker">YOUR ACCOUNTABILITY CORNER</div><h2>Tasks you owe yourself.</h2></div><span class="saved-count" id="savedCount">0 saved</span></div>
+      <div id="savedTasks" class="saved-tasks"></div>
+      <div id="savedEmpty" class="saved-empty"><span>🪴</span><p>No tasks saved yet. Calculate your tax and save a task to keep it on your radar.</p></div>
+    </section>
+  </main>
+
+  <footer><span>Tomorrow™</span><span>Built for starting, not shaming.</span><span class="footer-mono">A LITTLE LESS LATER.</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
